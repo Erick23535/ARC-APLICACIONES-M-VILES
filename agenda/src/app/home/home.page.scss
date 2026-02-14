@@ -1,0 +1,119 @@
+ion-content {
+  --background: #2b2b2b; // Gris oscuro como en la imagen
+}
+
+#contenedor {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  background: transparent;
+}
+
+.header-text {
+  text-align: center;
+  margin-bottom: 30px;
+  background: transparent;
+}
+
+.titulo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #0c7cb8;
+  margin: 10px 0;
+}
+
+.subtitulo {
+  font-size: 16px;
+  color: #0c7cb8;
+  margin: 5px 0;
+}
+
+.login-card {
+  margin: 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  
+  ion-card-header {
+    background-color: #0c7cb8;
+    padding: 15px;
+  }
+
+  .card-title {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  ion-card-content {
+    padding: 20px;
+    background-color: white;
+  }
+}
+
+.input-group {
+  margin-bottom: 15px;
+  background-color: transparent;
+  padding: 0;
+  
+  ion-item {
+    --background: transparent;
+  }
+}
+
+.input-label {
+  display: block;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px;
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.user-input {
+  background-color: #e0e0e0;
+  color: #333;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 5px;
+  --placeholder-color: #666;
+  --placeholder-opacity: 1;
+  --background: #e0e0e0;
+  --padding-start: 10px;
+}
+
+.password-input {
+  background-color: #666;
+  color: white;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 5px;
+  --background: #666;
+  --placeholder-color: #aaa;
+  --placeholder-opacity: 1;
+  --padding-start: 10px;
+}
+
+.login-button {
+  margin-top: 20px;
+  --background: #2dd36f;
+  font-weight: bold;
+  height: 45px;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 0 10px;
+  background: transparent;
+
+  ion-button {
+    font-size: 14px;
+    text-transform: none;
+    --color: #ffa500;
+    --background: transparent;
+  }
+}

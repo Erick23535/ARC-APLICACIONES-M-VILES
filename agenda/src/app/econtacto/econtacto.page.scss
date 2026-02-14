@@ -1,0 +1,63 @@
+ion-searchbar {
+  --background: var(--ion-color-light);
+  --border-radius: 10px;
+  padding: 8px;
+}
+
+ion-card {
+  margin: 20px;
+  
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+  
+  h2 {
+    color: var(--ion-color-medium);
+    margin-top: 16px;
+  }
+  
+  p {
+    color: var(--ion-color-medium-shade);
+  }
+}
+
+ion-item {
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  
+  ion-label {
+    margin: 12px 0;
+    
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    
+    p {
+      font-size: 0.9rem;
+      color: var(--ion-color-medium);
+      display: flex;
+      align-items: center;
+      margin: 4px 0;
+      
+      ion-icon {
+        margin-right: 8px;
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+ion-item-divider {
+  font-weight: 600;
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-dark);
+}
+
+ion-buttons {
+  ion-button {
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+}

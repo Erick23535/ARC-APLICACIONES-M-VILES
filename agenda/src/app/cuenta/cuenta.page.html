@@ -1,0 +1,149 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Registro de Usuario</ion-card-title>
+      <ion-card-subtitle>Complete todos los campos para registrarse</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Cédula -->
+      <ion-item>
+        <ion-label position="floating">Cédula *</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="txtCedula" 
+          maxlength="10"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <!-- Nombre -->
+      <ion-item>
+        <ion-label position="floating">Nombre *</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="txtNombre"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <!-- Apellido -->
+      <ion-item>
+        <ion-label position="floating">Apellido *</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="txtApellido"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <!-- Correo -->
+      <ion-item>
+        <ion-label position="floating">Correo Electrónico *</ion-label>
+        <ion-input 
+          type="email" 
+          [(ngModel)]="txtCorreo"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <!-- Contraseña -->
+      <ion-item>
+        <ion-label position="floating">Contraseña *</ion-label>
+        <ion-input 
+          [type]="mostrarClave ? 'text' : 'password'" 
+          [(ngModel)]="txtClave"
+          placeholder>
+        </ion-input>
+        <ion-button 
+          slot="end" 
+          fill="clear" 
+          (click)="toggleMostrarClave()">
+          <ion-icon 
+            [name]="mostrarClave ? 'eye-off-outline' : 'eye-outline'"
+            slot="icon-only">
+          </ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <!-- Confirmar Contraseña -->
+      <ion-item>
+        <ion-label position="floating">Confirmar Contraseña *</ion-label>
+        <ion-input 
+          [type]="mostrarConfirmarClave ? 'text' : 'password'" 
+          [(ngModel)]="txtConfirmarClave"
+          placeholder>
+        </ion-input>
+        <ion-button 
+          slot="end" 
+          fill="clear" 
+          (click)="toggleMostrarConfirmarClave()">
+          <ion-icon 
+            [name]="mostrarConfirmarClave ? 'eye-off-outline' : 'eye-outline'"
+            slot="icon-only">
+          </ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <!-- Pregunta de Seguridad: Color Favorito -->
+      <ion-item-divider>
+        <ion-label>Pregunta de Seguridad</ion-label>
+      </ion-item-divider>
+
+      <ion-item>
+        <ion-label position="floating">¿Cuál es tu color favorito? *</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="txtColorFavorito"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <!-- Edad -->
+      <ion-item>
+        <ion-label position="floating">Edad *</ion-label>
+        <ion-input 
+          type="number" 
+          [(ngModel)]="txtEdad"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <ion-text color="medium">
+        <p class="ion-padding-start">
+          <small>* Campos obligatorios</small>
+        </p>
+        <p class="ion-padding-start">
+          <small>La pregunta de seguridad se usará para recuperar su contraseña</small>
+        </p>
+      </ion-text>
+
+      <!-- Botones -->
+      <ion-button 
+        expand="block" 
+        color="primary" 
+        (click)="registrar()">
+        <ion-icon name="person-add-outline" slot="start"></ion-icon>
+        Registrarse
+      </ion-button>
+
+      <ion-button 
+        expand="block" 
+        color="medium" 
+        fill="outline" 
+        (click)="cancelar()">
+        <ion-icon name="close-outline" slot="start"></ion-icon>
+        Cancelar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

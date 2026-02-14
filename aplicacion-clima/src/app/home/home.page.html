@@ -1,0 +1,173 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      Clima Ecuador
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="mostrarHistorial = !mostrarHistorial">
+        <ion-icon name="time-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Información meteorológica</ion-card-subtitle>
+      <ion-card-title>Consulta el clima</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">Ciudad de Ecuador</ion-label>
+        <ion-input 
+          [(ngModel)]="ciudad" 
+         
+          (keyup.enter)="buscarClima()"
+          [clearInput]="true">
+        </ion-input>
+      </ion-item>
+      <div *ngIf="ciudadesSugeridas.length > 0" class="sugerencias">
+        <small>Ciudades sugeridas:</small>
+        <ion-chip *ngFor="let ciudad of ciudadesSugeridas" 
+                  (click)="seleccionarCiudad(ciudad)"
+                  color="primary" outline>
+          <ion-label>{{ ciudad }}</ion-label>
+        </ion-chip>
+      </div>
+      
+      <ion-button 
+        expand="block" 
+        (click)="buscarClima()"
+        [disabled]="cargando || !ciudad.trim()"
+        class="ion-margin-top">
+        <ion-icon name="search" slot="start"></ion-icon>
+        {{ cargando ? 'Buscando...' : 'Consultar Clima' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="mostrarHistorial && historialBusquedas.length > 0" class="historial-card">
+    <ion-card-header>
+      <ion-card-title>Historial de Búsquedas</ion-card-title>
+      <ion-button fill="clear" slot="end" size="small" (click)="limpiarHistorial()">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let ciudad of historialBusquedas" button (click)="seleccionarCiudad(ciudad)">
+          <ion-icon name="location-outline" slot="start"></ion-icon>
+          <ion-label>{{ ciudad }}</ion-label>
+          <ion-button fill="clear" slot="end" size="small">
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="error" color="danger" class="error-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="warning-outline"></ion-icon>
+        ¡Atención!
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      {{ error }}
+    </ion-card-content>
+  </ion-card>
+
+  <div *ngIf="cargando" class="ion-text-center ion-margin-top">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Consultando información meteorológica...</p>
+  </div>
+
+  <ion-card *ngIf="datosClima && !cargando" class="clima-card">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">
+        <ion-icon name="location-outline"></ion-icon>
+        {{ datosClima.ciudad }}
+      </ion-card-title>
+      <ion-card-subtitle class="ion-text-center">
+        Ecuador
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="temperatura-principal">
+        <ion-icon [name]="obtenerIconoClima(datosClima.icono)" class="icono-clima" color="primary"></ion-icon>
+        <h1>{{ datosClima.temperatura }}°C</h1>
+      </div>
+
+      <p class="descripcion ion-text-center">
+        {{ datosClima.descripcion }}
+      </p>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <div class="detalle-clima">
+              <ion-icon name="water-outline" color="primary"></ion-icon>
+              <div>
+                <p class="etiqueta">Humedad</p>
+                <p class="valor">{{ datosClima.humedad }}%</p>
+              </div>
+            </div>
+          </ion-col>
+          
+          <ion-col size="6">
+            <div class="detalle-clima">
+              <ion-icon name="thermometer-outline" color="danger"></ion-icon>
+              <div>
+                <p class="etiqueta">Sensación Térmica</p>
+                <p class="valor">{{ datosClima.sensacionTermica }}°C</p>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="6">
+            <div class="detalle-clima">
+              <ion-icon name="arrow-down-outline" color="tertiary"></ion-icon>
+              <div>
+                <p class="etiqueta">Mínima</p>
+                <p class="valor">{{ datosClima.temperaturaMinima }}°C</p>
+              </div>
+            </div>
+          </ion-col>
+          
+          <ion-col size="6">
+            <div class="detalle-clima">
+              <ion-icon name="arrow-up-outline" color="warning"></ion-icon>
+              <div>
+                <p class="etiqueta">Máxima</p>
+                <p class="valor">{{ datosClima.temperaturaMaxima }}°C</p>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+  <ion-card *ngIf="!datosClima && !cargando && !error" class="info-card">
+    <ion-card-header>
+      <ion-card-title>Ciudades disponibles</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6" *ngFor="let ciudad of ciudadesDisponibles">
+            <ion-chip (click)="seleccionarCiudad(ciudad)" color="medium" outline>
+              <ion-label>{{ ciudad }}</ion-label>
+            </ion-chip>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

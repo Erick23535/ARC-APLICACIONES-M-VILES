@@ -1,0 +1,83 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Buscar Contactos</ion-title>
+  </ion-toolbar>
+  
+  <ion-toolbar>
+    <ion-searchbar 
+      placeholder="Buscar por nombre, teléfono o email"
+      [(ngModel)]="txtBuscar"
+      (ionInput)="buscarContacto($event)"
+      animated="true"
+      showCancelButton="focus">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Mensaje cuando no hay contactos -->
+  <ion-card *ngIf="contactosFiltrados.length === 0 && txtBuscar === ''">
+    <ion-card-content class="ion-text-center">
+      <ion-icon name="people-outline" size="large" color="medium"></ion-icon>
+      <h2>No tienes contactos registrados</h2>
+      <p>Agrega tu primer contacto desde el menú principal</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Mensaje cuando la búsqueda no tiene resultados -->
+  <ion-card *ngIf="contactosFiltrados.length === 0 && txtBuscar !== ''">
+    <ion-card-content class="ion-text-center">
+      <ion-icon name="search-outline" size="large" color="medium"></ion-icon>
+      <h2>No se encontraron resultados</h2>
+      <p>No hay contactos que coincidan con "{{txtBuscar}}"</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de contactos -->
+  <ion-list *ngIf="contactosFiltrados.length > 0">
+    <ion-item-group>
+      <ion-item-divider sticky="true">
+        <ion-label>
+          {{contactosFiltrados.length}} contacto(s) encontrado(s)
+        </ion-label>
+      </ion-item-divider>
+
+      <ion-item *ngFor="let contacto of contactosFiltrados" button (click)="verDetalle(contacto)">
+        <ion-avatar slot="start">
+          <img src="assets/imgs/persona.png" />
+        </ion-avatar>
+
+        <ion-label>
+          <h2>
+            <b>{{contacto.nom_contacto}} {{contacto.ape_contacto}}</b>
+          </h2>
+          <p>
+            <ion-icon name="call-outline"></ion-icon>
+            {{contacto.telefono_contacto}}
+          </p>
+          <p *ngIf="contacto.email_contacto">
+            <ion-icon name="mail-outline"></ion-icon>
+            {{contacto.email_contacto}}
+          </p>
+        </ion-label>
+
+        <ion-buttons slot="end">
+          <ion-button (click)="llamar(contacto.telefono_contacto); $event.stopPropagation()">
+            <ion-icon slot="icon-only" name="call" color="success"></ion-icon>
+          </ion-button>
+          <ion-button 
+            *ngIf="contacto.email_contacto" 
+            (click)="enviarEmail(contacto.email_contacto); $event.stopPropagation()">
+            <ion-icon slot="icon-only" name="mail" color="primary"></ion-icon>
+          </ion-button>
+          <ion-button (click)="eliminarContacto(contacto, $event)">
+            <ion-icon slot="icon-only" name="trash" color="danger"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+    </ion-item-group>
+  </ion-list>
+</ion-content>

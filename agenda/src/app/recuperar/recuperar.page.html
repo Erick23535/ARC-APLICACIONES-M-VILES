@@ -1,0 +1,117 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Recuperar Contraseña</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>¿Olvidaste tu contraseña?</ion-card-title>
+      <ion-card-subtitle>Responde la pregunta de seguridad para recuperarla</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Cédula -->
+      <ion-item>
+        <ion-label position="floating">Cédula</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="txtCedula" 
+          maxlength="10"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <!-- Pregunta de Seguridad -->
+   
+
+      <ion-item>
+        <ion-label position="floating">¿Cuál es tu color favorito?</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="txtColorFavorito"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <!-- Edad -->
+      <ion-item>
+        <ion-label position="floating">Edad</ion-label>
+        <ion-input 
+          type="number" 
+          [(ngModel)]="txtEdad"
+          placeholder>
+        </ion-input>
+      </ion-item>
+
+      <!-- Botón Recuperar -->
+      <ion-button 
+        expand="block" 
+        color="primary" 
+        (click)="recuperarContrasena()"
+        class="ion-margin-top">
+        <ion-icon name="key-outline" slot="start"></ion-icon>
+        Recuperar Contraseña
+      </ion-button>
+
+      <!-- Mostrar contraseña recuperada -->
+      <ion-card *ngIf="mostrarContrasena" color="success" class="ion-margin-top">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            Contraseña Recuperada
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item lines="none" color="success">
+            <ion-label>
+              <h2>Su contraseña es:</h2>
+              <h1><strong>{{contrasenaRecuperada}}</strong></h1>
+            </ion-label>
+            <ion-button 
+              slot="end" 
+              fill="clear" 
+              (click)="copiarContrasena()">
+              <ion-icon name="copy-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-item>
+
+          <ion-button 
+            expand="block" 
+            color="light" 
+            (click)="irAlLogin()"
+            class="ion-margin-top">
+            <ion-icon name="log-in-outline" slot="start"></ion-icon>
+            Ir al Login
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Botón Limpiar -->
+      <ion-button 
+        expand="block" 
+        color="medium" 
+        fill="outline" 
+        (click)="limpiar()">
+        <ion-icon name="refresh-outline" slot="start"></ion-icon>
+        Limpiar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Información adicional -->
+  <ion-card>
+    <ion-card-content>
+      <ion-text color="medium">
+        <p class="ion-text-center">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          Si no recuerdas tu color favorito o edad registrada, contacta al administrador.
+        </p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

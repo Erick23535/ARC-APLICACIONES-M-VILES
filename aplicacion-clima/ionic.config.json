@@ -1,0 +1,7 @@
+{
+  "name": "aplicacion-clima",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

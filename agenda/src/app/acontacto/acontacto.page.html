@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ modoEliminar ? 'Eliminar Contacto' : 'Editar Contacto' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input 
+          [(ngModel)]="txtnombre" 
+          [readonly]="modoEliminar">
+        </ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-label position="floating">Apellido</ion-label>
+        <ion-input 
+          [(ngModel)]="txtapellido" 
+          [readonly]="modoEliminar">
+        </ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-label position="floating">Teléfono</ion-label>
+        <ion-input 
+          [(ngModel)]="txttelefono" 
+          type="tel" 
+          [readonly]="modoEliminar">
+        </ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input 
+          [(ngModel)]="txtemail" 
+          type="email" 
+          [readonly]="modoEliminar">
+        </ion-input>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+  
+  <ion-button 
+    expand="block" 
+    [color]="modoEliminar ? 'danger' : 'success'" 
+    (click)="accionPrincipal()"
+    class="ion-margin">
+    <ion-icon 
+      [name]="modoEliminar ? 'trash-outline' : 'save-outline'" 
+      slot="start">
+    </ion-icon>
+    {{ modoEliminar ? 'ELIMINAR CONTACTO' : 'ACTUALIZAR CONTACTO' }}
+  </ion-button>
+</ion-content>

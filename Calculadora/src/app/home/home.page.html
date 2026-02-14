@@ -1,0 +1,70 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      Calculadora
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="calculator">
+    <div class="display">
+      <h1>{{ displayValue }}</h1>
+    </div>
+
+    <ion-grid class="buttons-grid">
+      <ion-row>
+        <ion-col>
+          <ion-button expand="block" (click)="clear()" color="danger">CE</ion-button>
+        </ion-col>
+        <ion-col>
+          <ion-button expand="block" (click)="deleteDigit()" color="warning">←</ion-button>
+        </ion-col>
+        <ion-col>
+          <ion-button expand="block" (click)="calculateSquareRoot()" color="secondary">√</ion-button>
+        </ion-col>
+        <ion-col>
+          <ion-button expand="block" (click)="handleOperator('/')" color="tertiary">÷</ion-button>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col><ion-button expand="block" (click)="inputDigit('7')">7</ion-button></ion-col>
+        <ion-col><ion-button expand="block" (click)="inputDigit('8')">8</ion-button></ion-col>
+        <ion-col><ion-button expand="block" (click)="inputDigit('9')">9</ion-button></ion-col>
+        <ion-col>
+          <ion-button expand="block" (click)="handleOperator('*')" color="tertiary">×</ion-button>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col><ion-button expand="block" (click)="inputDigit('4')">4</ion-button></ion-col>
+        <ion-col><ion-button expand="block" (click)="inputDigit('5')">5</ion-button></ion-col>
+        <ion-col><ion-button expand="block" (click)="inputDigit('6')">6</ion-button></ion-col>
+        <ion-col>
+          <ion-button expand="block" (click)="handleOperator('-')" color="tertiary">-</ion-button>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col><ion-button expand="block" (click)="inputDigit('1')">1</ion-button></ion-col>
+        <ion-col><ion-button expand="block" (click)="inputDigit('2')">2</ion-button></ion-col>
+        <ion-col><ion-button expand="block" (click)="inputDigit('3')">3</ion-button></ion-col>
+        <ion-col>
+          <ion-button expand="block" (click)="handleOperator('+')" color="tertiary">+</ion-button>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col>
+          <ion-button expand="block" (click)="handleOperator('^')" color="secondary">x^y</ion-button>
+        </ion-col>
+        <ion-col><ion-button expand="block" (click)="inputDigit('0')">0</ion-button></ion-col>
+        <ion-col><ion-button expand="block" (click)="inputDecimal()">.</ion-button></ion-col>
+        <ion-col>
+          <ion-button expand="block" (click)="equals()" color="success">=</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

@@ -1,0 +1,98 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Presupuesto Personal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Tarjeta de resumen de balance -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Balance Total</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <h1 [style.color]="balance >= 0 ? 'green' : 'red'">
+        ${{ balance | number:'1.2-2' }}
+      </h1>
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <div class="resumen-item">
+              <ion-icon name="arrow-up-circle" color="success"></ion-icon>
+              <div>
+                <p class="resumen-label">Ingresos</p>
+                <p class="resumen-valor">${{ totalIngresos | number:'1.2-2' }}</p>
+              </div>
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="resumen-item">
+              <ion-icon name="arrow-down-circle" color="danger"></ion-icon>
+              <div>
+                <p class="resumen-label">Gastos</p>
+                <p class="resumen-valor">${{ totalGastos | number:'1.2-2' }}</p>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de transacciones agrupadas por fecha -->
+  <div *ngIf="transaccionesAgrupadas && fechasOrdenadas.length > 0; else sinTransacciones">
+    <div *ngFor="let fecha of fechasOrdenadas">
+      <ion-item-divider color="light">
+        <ion-label>{{ formatearFecha(fecha) }}</ion-label>
+      </ion-item-divider>
+      
+      <ion-item-group>
+        <ion-item-sliding *ngFor="let transaccion of transaccionesAgrupadas[fecha]">
+          <ion-item button (click)="editarTransaccion(transaccion.id)">
+            <ion-icon 
+              slot="start" 
+              [name]="transaccion.tipo === 'ingreso' ? 'add-circle' : 'remove-circle'"
+              [color]="transaccion.tipo === 'ingreso' ? 'success' : 'danger'">
+            </ion-icon>
+            <ion-label>
+              <h2>{{ transaccion.categoria }}</h2>
+              <p>{{ transaccion.descripcion }}</p>
+            </ion-label>
+            <ion-note slot="end" [color]="transaccion.tipo === 'ingreso' ? 'success' : 'danger'">
+              {{ transaccion.tipo === 'ingreso' ? '+' : '-' }}${{ transaccion.monto | number:'1.2-2' }}
+            </ion-note>
+          </ion-item>
+
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="eliminarTransaccion(transaccion.id)">
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-item-group>
+    </div>
+  </div>
+
+  <ng-template #sinTransacciones>
+    <div class="sin-datos">
+      <ion-icon name="wallet-outline" size="large"></ion-icon>
+      <p>No hay transacciones registradas</p>
+      <p class="texto-secundario">Presiona el botón + para agregar una</p>
+    </div>
+  </ng-template>
+
+  <!-- Boton flotante con opciones -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button color="success" (click)="agregarTransaccion('ingreso')">
+        <ion-icon name="arrow-up"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="danger" (click)="agregarTransaccion('gasto')">
+        <ion-icon name="arrow-down"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>

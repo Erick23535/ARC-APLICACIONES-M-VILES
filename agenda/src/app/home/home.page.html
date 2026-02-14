@@ -1,0 +1,66 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Agenda</ion-title> 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div id="contenedor">
+    
+    <div class="header-text">
+      <h1 class="titulo">Bienvenido</h1>
+      <p class="subtitulo">Agenda Electrónica</p>
+    </div>
+
+    <ion-card class="login-card">
+      <ion-card-header color="primary">
+        <ion-card-title class="card-title">Inicio de Sesión</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        
+        <div class="input-group">
+          <ion-label class="input-label"><strong>Usuario:</strong></ion-label>
+          <ion-input 
+            type="text" 
+            [(ngModel)]="txt_usu" 
+            placeholder="Ingrese su cédula"
+            class="user-input">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <ion-label class="input-label"><strong>Clave:</strong></ion-label>
+          <ion-input 
+            type="password" 
+            [(ngModel)]="txt_cla" 
+            placeholder="Contraseña"
+            class="password-input">
+          </ion-input>
+        </div>
+
+        <ion-button 
+          expand="block" 
+          color="success" 
+          (click)="login()"
+          class="login-button">
+          INGRESAR
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+    <div class="footer-links">
+      <ion-button fill="clear" color="warning" (click)="crear()">
+        Crear Cuenta
+      </ion-button>
+      <ion-button fill="clear" color="warning" (click)="recuperar()">
+        Recuperar Clave
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

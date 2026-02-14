@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Calculadora de IMC</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ingrese sus datos</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">Peso (kg)</ion-label>
+        <ion-input type="number" [(ngModel)]="peso" placeholder="Ej: 70"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Altura (metros)</ion-label>
+        <ion-input type="number" [(ngModel)]="altura" placeholder="Ej: 1.75"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Edad</ion-label>
+        <ion-input type="number" [(ngModel)]="edad" placeholder="Ej: 25"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Género</ion-label>
+        <ion-select [(ngModel)]="genero" placeholder="Seleccione">
+          <ion-select-option value="masculino">Masculino</ion-select-option>
+          <ion-select-option value="femenino">Femenino</ion-select-option>
+          <ion-select-option value="otro">Otro</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-button expand="block" (click)="calcularIMC()" class="ion-margin-top">
+        Calcular
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Se muestra el Resultado-->
+  <ion-card *ngIf="mostrarResultado" [color]="colorCategoria">
+    <ion-card-header>
+      <ion-card-title>Resultado</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <h2>IMC: {{ imc }}</h2>
+      <p><strong>Categoría:</strong> {{ categoria }}</p>
+      <p><strong>Peso:</strong> {{ peso }} kg</p>
+      <p><strong>Altura:</strong> {{ altura }} m</p>
+      <p><strong>Edad:</strong> {{ edad }} años</p>
+      <p><strong>Género:</strong> {{ genero }}</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

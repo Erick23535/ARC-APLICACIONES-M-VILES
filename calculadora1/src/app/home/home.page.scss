@@ -1,0 +1,39 @@
+// Todo el codigo define los estilos para la pagina principal de la calculadora
+ion-content {
+  --background: #f4f5f8;
+}
+.calculator-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.display {
+  font-size: 3em;
+  text-align: right;
+  padding: 15px 20px;
+  background: #282c34;
+  color: white;
+  border-bottom: 2px solid var(--ion-color-primary);
+  min-height: 100px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  --padding-start: 10px;
+  --padding-end: 10px;
+}
+
+.keyboard {
+  flex-grow: 1; 
+  padding: 5px;
+}
+ion-button {
+  --border-radius: 0;
+  height: 70px; 
+  font-size: 1.5em;
+  margin: 2px;
+}
+ion-button:not([color]) {
+  --background: #ffffff;
+  --background-activated: #eaeaea;
+  color: #000000;
+}

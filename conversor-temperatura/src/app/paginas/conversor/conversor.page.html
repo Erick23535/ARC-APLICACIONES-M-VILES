@@ -1,0 +1,158 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Conversor de Temperatura</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Esta es la informacion del conversor -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="thermometer-outline"></ion-icon>
+        Conversión de Temperatura
+      </ion-card-title>
+      <ion-card-subtitle>Ingresa un valor en cualquier escala</ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- Conversor a Celsius -->
+  <ion-card [class.card-activo]="unidadActiva === 'celsius'">
+    <ion-card-header>
+      <ion-card-title>Celsius (°C)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Temperatura</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="celsius"
+          (ionInput)="onCelsiusChange()"
+          (ionFocus)="setUnidadActiva('celsius')"
+          placeholder="Ej: 25"
+          [class.input-error]="mostrarErrorCelsius">
+        </ion-input>
+      </ion-item>
+      <ion-note *ngIf="mostrarErrorCelsius" color="danger" class="error-mensaje">
+        <ion-icon name="alert-circle"></ion-icon>
+        {{ mensajeErrorCelsius }}
+      </ion-note>
+      
+      <ion-segment [(ngModel)]="segmentoCelsius" (ionChange)="onSegmentChange('celsius')">
+        <ion-segment-button value="fahrenheit">
+          <ion-label>A °F</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="kelvin">
+          <ion-label>A K</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <div *ngIf="celsiusValido && segmentoCelsius" class="resultado">
+        <ion-text color="primary">
+          <h2>{{ resultadoCelsius }} {{ obtenerSimbolo(segmentoCelsius) }}</h2>
+        </ion-text>
+        <p>{{ celsius }}°C = {{ resultadoCelsius }} {{ obtenerNombre(segmentoCelsius) }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Conversor a Fahrenheit -->
+  <ion-card [class.card-activo]="unidadActiva === 'fahrenheit'">
+    <ion-card-header>
+      <ion-card-title>Fahrenheit (°F)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Temperatura</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="fahrenheit"
+          (ionInput)="onFahrenheitChange()"
+          (ionFocus)="setUnidadActiva('fahrenheit')"
+          placeholder="Ej: 77"
+          [class.input-error]="mostrarErrorFahrenheit">
+        </ion-input>
+      </ion-item>
+      <ion-note *ngIf="mostrarErrorFahrenheit" color="danger" class="error-mensaje">
+        <ion-icon name="alert-circle"></ion-icon>
+        {{ mensajeErrorFahrenheit }}
+      </ion-note>
+
+      <ion-segment [(ngModel)]="segmentoFahrenheit" (ionChange)="onSegmentChange('fahrenheit')">
+        <ion-segment-button value="celsius">
+          <ion-label>A °C</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="kelvin">
+          <ion-label>A K</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <div *ngIf="fahrenheitValido && segmentoFahrenheit" class="resultado">
+        <ion-text color="primary">
+          <h2>{{ resultadoFahrenheit }} {{ obtenerSimbolo(segmentoFahrenheit) }}</h2>
+        </ion-text>
+        <p>{{ fahrenheit }}°F = {{ resultadoFahrenheit }} {{ obtenerNombre(segmentoFahrenheit) }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Conversor a Kelvin -->
+  <ion-card [class.card-activo]="unidadActiva === 'kelvin'">
+    <ion-card-header>
+      <ion-card-title>Kelvin (K)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Temperatura</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="kelvin"
+          (ionInput)="onKelvinChange()"
+          (ionFocus)="setUnidadActiva('kelvin')"
+          placeholder="Ej: 298.15"
+          [class.input-error]="mostrarErrorKelvin">
+        </ion-input>
+      </ion-item>
+      <ion-note *ngIf="mostrarErrorKelvin" color="danger" class="error-mensaje">
+        <ion-icon name="alert-circle"></ion-icon>
+        {{ mensajeErrorKelvin }}
+      </ion-note>
+
+      <ion-segment [(ngModel)]="segmentoKelvin" (ionChange)="onSegmentChange('kelvin')">
+        <ion-segment-button value="celsius">
+          <ion-label>A °C</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="fahrenheit">
+          <ion-label>A °F</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <div *ngIf="kelvinValido && segmentoKelvin" class="resultado">
+        <ion-text color="primary">
+          <h2>{{ resultadoKelvin }} {{ obtenerSimbolo(segmentoKelvin) }}</h2>
+        </ion-text>
+        <p>{{ kelvin }}K = {{ resultadoKelvin }} {{ obtenerNombre(segmentoKelvin) }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Este es el boton para limpiar -->
+  <ion-button expand="block" fill="outline" (click)="limpiar()" class="ion-margin-top">
+    <ion-icon slot="start" name="refresh"></ion-icon>
+    Limpiar Todo
+  </ion-button>
+
+  <!-- Aquie tenemos las informacion adicional -->
+  <ion-card class="info-card">
+    <ion-card-content>
+      <ion-text color="medium">
+        <p><strong>Puntos de referencia:</strong></p>
+        <ul>
+          <li>Punto de congelación del agua: 0°C = 32°F = 273.15K</li>
+          <li>Punto de ebullición del agua: 100°C = 212°F = 373.15K</li>
+          <li>Cero absoluto: -273.15°C = -459.67°F = 0K</li>
+        </ul>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
