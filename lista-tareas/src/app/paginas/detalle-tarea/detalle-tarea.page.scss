@@ -1,0 +1,30 @@
+ion-card {
+  margin-top: 20px;
+}
+
+ion-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h3 {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: var(--ion-color-medium);
+  font-size: 14px;
+}
+
+.estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  text-align: center;
+
+  ion-icon {
+    font-size: 100px;
+    margin-bottom: 20px;
+  }
+}

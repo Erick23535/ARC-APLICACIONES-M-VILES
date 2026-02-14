@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalles de Tarea</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="editarTarea()">
+        <ion-icon slot="icon-only" name="create"></ion-icon>
+      </ion-button>
+      <ion-button (click)="eliminarTarea()">
+        <ion-icon slot="icon-only" name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding" *ngIf="tarea">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ tarea.titulo }}</ion-card-title>
+      <ion-badge [color]="tarea.completada ? 'success' : 'warning'">
+        {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+      </ion-badge>
+    </ion-card-header>
+
+    <ion-card-content>
+      <h3>Descripción</h3>
+      <p>{{ tarea.descripcion || 'Sin descripción' }}</p>
+
+      <h3>Fecha de creación</h3>
+      <p>{{ tarea.fechaCreacion | date:'medium' }}</p>
+
+      <ion-button expand="block" (click)="cambiarEstado()" [color]="tarea.completada ? 'warning' : 'success'">
+        <ion-icon slot="start" [name]="tarea.completada ? 'close-circle' : 'checkmark-circle'"></ion-icon>
+        {{ tarea.completada ? 'Marcar como pendiente' : 'Marcar como completada' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-content *ngIf="!tarea" class="ion-padding">
+  <div class="estado-vacio">
+    <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+    <h2>Tarea no encontrada</h2>
+  </div>
+</ion-content>

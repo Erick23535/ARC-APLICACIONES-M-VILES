@@ -1,0 +1,90 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Lista de Tareas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Formulario para agregar tareas -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Nueva Tarea</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-input
+          [(ngModel)]="nombreTarea"
+          placeholder="Escribe el nombre de la tarea"
+          (keyup.enter)="agregarTarea()"
+          clearInput>
+        </ion-input>
+      </ion-item>
+      <ion-button 
+        expand="block" 
+        (click)="agregarTarea()"
+        class="ion-margin-top">
+        Agregar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de tareas -->
+  <ion-card *ngIf="tareas.length > 0">
+    <ion-card-header>
+      <ion-card-title>Mis Tareas ({{ tareas.length }})</ion-card-title>
+      <ion-card-subtitle>
+        Completadas: {{ contarTareasCompletadas() }} / {{ tareas.length }}
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content class="no-padding">
+      <ion-list>
+        <ion-item *ngFor="let tarea of tareas" lines="full">
+          <ion-checkbox 
+            slot="start" 
+            [(ngModel)]="tarea.completada">
+          </ion-checkbox>
+          <ion-label [class.tarea-completada]="tarea.completada">
+            {{ tarea.nombre }}
+          </ion-label>
+          <ion-button 
+            slot="end" 
+            fill="clear" 
+            color="danger"
+            (click)="eliminarTarea(tarea.id)">
+            <ion-icon slot="icon-only" name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Mensaje cuando no hay tareas -->
+  <div *ngIf="tareas.length === 0" class="sin-tareas">
+    <ion-icon name="checkbox-outline" size="large"></ion-icon>
+    <p>No hay tareas pendientes</p>
+    <p class="texto-secundario">¡Agrega una nueva tarea para comenzar!</p>
+  </div>
+
+  <!-- Botones de acción -->
+  <ion-button 
+    *ngIf="tareas.length > 0"
+    expand="block" 
+    fill="outline"
+    color="danger"
+    (click)="eliminarTareasCompletadas()"
+    class="ion-margin-top">
+    <ion-icon slot="start" name="trash-bin"></ion-icon>
+    Eliminar Completadas
+  </ion-button>
+
+  <ion-button 
+    *ngIf="tareas.length > 0"
+    expand="block" 
+    fill="outline"
+    color="warning"
+    (click)="eliminarTodasLasTareas()"
+    class="ion-margin-top">
+    <ion-icon slot="start" name="close-circle"></ion-icon>
+    Eliminar Todas
+  </ion-button>
+</ion-content>

@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Mis Tareas</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="terminoBusqueda"
+      (ionInput)="filtrarTareas()"
+      placeholder="Buscar tareas..."
+      animated="true">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list *ngIf="tareasFiltradas.length > 0; else sinTareas">
+    <ion-item-sliding *ngFor="let tarea of tareasFiltradas">
+      <ion-item (click)="irADetalle(tarea.id)" button>
+        <ion-checkbox
+          slot="start"
+          [checked]="tarea.completada"
+          (ionChange)="cambiarEstadoTarea(tarea)"
+          (click)="$event.stopPropagation()">
+        </ion-checkbox>
+        <ion-label [class.completada]="tarea.completada">
+          <h2>{{ tarea.titulo }}</h2>
+          <p>{{ tarea.descripcion }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="tarea.completada ? 'success' : 'warning'">
+          {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+        </ion-badge>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="eliminarTarea(tarea)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ng-template #sinTareas>
+    <div class="estado-vacio">
+      <ion-icon name="clipboard-outline" color="medium"></ion-icon>
+      <h2>No hay tareas</h2>
+      <p>Presiona el botón + para crear una nueva tarea</p>
+    </div>
+  </ng-template>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="irAFormulario()" color="primary">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

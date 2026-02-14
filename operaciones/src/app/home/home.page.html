@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Operaciones
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-item>
+    <ion-label position="floating">Número 1</ion-label>
+    <ion-input type="number" [(ngModel)]="txt_n1"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Número 2</ion-label>
+    <ion-input type="number" [(ngModel)]="txt_n2"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Resultado</ion-label>
+    <ion-input type="number" [(ngModel)]="txt_resultado"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" color="success" (click)="sumar()">Sumar</ion-button>
+  <ion-button expand="block" color="primary" (click)="resta()">Restar</ion-button>
+  <ion-button expand="block" color="warning" (click)="multi()">Multiplicar</ion-button>
+  <ion-button expand="block" color="danger" (click)="divi()">Dividir</ion-button>
+</ion-content>
+
+

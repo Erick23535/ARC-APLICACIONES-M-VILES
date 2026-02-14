@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Listas
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="primary">
+  <table width="100%">
+    <tr>
+      <td width="50%">
+        <ion-label>Seleccion {{resultados}}</ion-label>
+        
+        <ion-list [inset]="true" lines="full">
+          <ion-list-header>
+            <ion-label class="ion-text-center">
+              <h1>LISTA NUMEROS</h1>
+            </ion-label>
+          </ion-list-header>
+          
+          <ion-item *ngFor="let n of numeros" (click)="mostrar(n)">
+            <ion-label class="ion-text-center">{{n}}</ion-label>
+          </ion-item>
+        </ion-list>
+      </td>    
+      
+      <td width="50%">
+        <ion-list [inset]="true" lines="full"> 
+          <ion-list-header>
+            <ion-label class="ion-text-center">
+              <h1>LISTA NOMBRES</h1>
+            </ion-label>
+          </ion-list-header>  
+          
+          <ion-item-sliding *ngFor="let o of nombres">          
+            <ion-item-options side="start">
+              <ion-item-option color="success">info</ion-item-option>
+            </ion-item-options>
+            
+            <ion-item>
+              <ion-label>{{o}}</ion-label>
+            </ion-item>  
+            
+            <ion-item-options>
+              <ion-item-option color="warning">Editar</ion-item-option>
+              <ion-item-option color="danger">Eliminar</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        </ion-list> 
+      </td>
+      
+    </tr>
+  </table>
+</ion-content>

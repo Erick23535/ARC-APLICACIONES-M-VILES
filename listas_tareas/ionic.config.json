@@ -1,0 +1,7 @@
+{
+  "name": "listas_tareas",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

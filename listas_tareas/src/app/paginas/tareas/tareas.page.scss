@@ -1,0 +1,77 @@
+// Aqui agregamos los estilos para la pagina de tareas
+.tarea-completada {
+  text-decoration: line-through;
+  color: var(--ion-color-medium);
+  opacity: 0.6;
+}
+
+// Card sin el padding en el contenido
+.no-padding {
+  padding: 0 !important;
+}
+
+// Lista de tareas
+ion-list {
+  padding: 0;
+}
+
+ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+
+  ion-label {
+    margin: 12px 8px;
+    font-size: 1rem;
+  }
+
+  ion-checkbox {
+    margin-right: 12px;
+  }
+}
+
+// Mensaje cuando no hay tareas
+.sin-tareas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--ion-color-medium);
+  text-align: center;
+
+  ion-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+  }
+
+  p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+  }
+
+  .texto-secundario {
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+}
+
+// Estilos para el card
+ion-card {
+  margin: 16px;
+
+  ion-card-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  ion-card-subtitle {
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+// Input de la nueva tarea
+ion-input {
+  font-size: 1rem;
+}

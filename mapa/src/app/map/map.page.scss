@@ -1,0 +1,102 @@
+// Importar estilos de Leaflet
+@import '~leaflet/dist/leaflet.css';
+
+ion-content {
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  height: 100%;
+}
+
+.map-container {
+  width: 100%;
+  height: 100vh; // Altura fija del viewport
+  position: relative;
+  z-index: 1;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  min-height: 400px; // Altura mínima garantizada
+}
+
+.info-card {
+  position: fixed;
+  bottom: 80px;
+  left: 10px;
+  right: 10px;
+  margin: 0 auto;
+  max-width: 400px;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+ 
+  ion-card-content {
+    padding: 12px;
+   
+    p {
+      margin: 4px 0;
+     
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+   
+    small {
+      color: var(--ion-color-medium);
+    }
+  }
+}
+
+// Estilos para el FAB
+ion-fab {
+  z-index: 1001;
+}
+
+// Estilos para el mapa de Leaflet
+#map {
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+  }
+ 
+  .leaflet-popup-content {
+    margin: 8px 12px;
+    line-height: 1.4;
+  }
+ 
+  .leaflet-container {
+    font-family: var(--ion-font-family);
+  }
+}
+
+// Estilos para los controles del mapa
+.leaflet-control-zoom {
+  border: none !important;
+ 
+  a {
+    border: none !important;
+    background-color: var(--ion-color-primary) !important;
+    color: var(--ion-color-primary-contrast) !important;
+   
+    &:hover {
+      background-color: var(--ion-color-primary-shade) !important;
+    }
+  }
+}
+
+// Personalización de la atribución
+.leaflet-control-attribution {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 10px !important;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .info-card {
+    bottom: 70px;
+    left: 5px;
+    right: 5px;
+  }
+}
+ 

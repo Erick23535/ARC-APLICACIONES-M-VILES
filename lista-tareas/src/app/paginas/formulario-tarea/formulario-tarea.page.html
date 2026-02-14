@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ modoEdicion ? 'Editar Tarea' : 'Nueva Tarea' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-item>
+    <ion-input
+      label="Título"
+      labelPlacement="floating"
+      [(ngModel)]="titulo"
+      placeholder="Ingresa el título"
+      required>
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-textarea
+      label="Descripción"
+      labelPlacement="floating"
+      [(ngModel)]="descripcion"
+      placeholder="Ingresa la descripción"
+      rows="5">
+    </ion-textarea>
+  </ion-item>
+
+  <ion-item *ngIf="modoEdicion">
+    <ion-checkbox [(ngModel)]="completada">Completada</ion-checkbox>
+  </ion-item>
+
+  <div class="contenedor-botones">
+    <ion-button expand="block" (click)="guardarTarea()" color="primary">
+      <ion-icon slot="start" name="checkmark"></ion-icon>
+      {{ modoEdicion ? 'Actualizar' : 'Crear' }}
+    </ion-button>
+    <ion-button expand="block" (click)="cancelar()" color="medium" fill="outline">
+      <ion-icon slot="start" name="close"></ion-icon>
+      Cancelar
+    </ion-button>
+  </div>
+</ion-content>
